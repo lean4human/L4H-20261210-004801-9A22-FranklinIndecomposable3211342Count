@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Let $I_k(321,1342)$ be the set of direct-sum indecomposable permutations of arbitrary length having exactly $k$ inversions and avoiding the classical patterns $321$ and $1342$. Franklín conjectured that for every $k\\in\\mathbb{N}$, $|I_k(321,1342)|=k(k+1)/2+1$. Is this formula correct?",
+          "statement": "Let $I_k(321,1342)$ be the set of all direct-sum indecomposable permutations of positive finite length that have exactly $k$ inversions and avoid the classical patterns $321$ and $1342$. Franklín conjectured that for every $k\\in\\mathbb{N}$, $|I_k(321,1342)|=k(k+1)/2+1$. Is this formula correct?",
           "title": "Franklín's conjecture on indecomposable 321- and 1342-avoiders by inversions",
           "value": "The conjectured cardinality of the direct-sum indecomposable permutations with k inversions avoiding 321 and 1342."
         },
         "zh": {
-          "statement": "令 $I_k(321,1342)$ 为所有长度的直和不可分置换中恰有 $k$ 个逆序且避免经典模式 $321$ 与 $1342$ 的集合。Franklín 猜想对每个 $k\\in\\mathbb{N}$ 都有 $|I_k(321,1342)|=k(k+1)/2+1$。这个公式是否正确？",
+          "statement": "令 $I_k(321,1342)$ 为所有长度为正的直和不可分置换中，恰有 $k$ 个逆序且避免经典模式 $321$ 和 $1342$ 的置换所成的集合。Franklín 猜想对每个 $k\\in\\mathbb{N}$ 都有 $|I_k(321,1342)|=k(k+1)/2+1$。这个公式是否正确？",
           "title": "Franklín 关于按逆序数计数的不可分 321、1342-避排列猜想",
           "value": "该猜想断言：恰有 k 个逆序且避免 321、1342 的直和不可分置换，其集合大小为 k(k+1)/2+1。"
         }
@@ -28,14 +28,14 @@
         "authors": [
           "Atli Fannar Franklín"
         ],
-        "locator": "arXiv:2410.07467v4, Section 1, printed pages 2–3, sentence beginning “Another case is I_k(321, 1342), which we conjecture ...”",
+        "locator": "arXiv:2410.07467v4, §1, printed pp. 2–3. The conjecture is in the sentence beginning “Another case is I_k(321, 1342)” and the definitions of direct sum, inversions and classical avoidance precede it in §1.",
         "path": "README.md",
-        "prior_credit": "Atli Fannar Franklín posed the conjecture in the 2025 arXiv v4 paper. TrureTuring fixed dev commit b253d330cf4d798996da941c53ba792e34f46e40 formalizes the corrected count k(k−1)/2+1 and proves FranklinInversion.result, which refutes the printed formula.",
-        "revision": "6893a5d5690139b36369bb69d501ecc5452ae122",
-        "sha256": "1b1aa7cba8b562dcbd133ad65036fa5f00decb28c43665a17a4cebc658ad74cf"
+        "prior_credit": "Atli Fannar Franklín posed the conjecture in arXiv:2410.07467v4. At TrureTuring commit b253d330cf4d798996da941c53ba792e34f46e40, FranklinInversion.avoiders_ncard proves the exact count k(k−1)/2+1 for the positive-length family, including k=0. FranklinInversion.result refutes the printed formula at k=1. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284",
+        "revision": "9f32aded5792ce4be055c2e45b1a5ce48bea2c68",
+        "sha256": "61d684b59884bef1d5a145ed98983e61d26291fa5b9b1b2b21a0f70b5c761d8b"
       },
       "state": "preparing",
-      "target_digest": "4b8aa50b26b20914e16f9278824f2025c0d3ced967e6af29582f1fa5b2c5e61e"
+      "target_digest": "3b2803574e14ce45630b400fc431b4f0077d73d16eef7e805c667930bc6fb77f"
     }
   }
 }
