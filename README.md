@@ -16,11 +16,17 @@ A permutation of positive length $n$ is a list of the numbers $1,\ldots,n$, each
 
 Authors: Atli Fannar Franklín
 
-Location: arXiv:2410.07467v4, §1, printed pp. 2–3. The conjecture is in the sentence beginning “Another case is I_k(321, 1342)” and the definitions of direct sum, inversions and classical avoidance precede it in §1.
+Location: Section 1, printed pages 2 and 3. The introduction conjectures the cardinality for the direct-sum indecomposable permutations that avoid both patterns, counted by inversion number.
 
-Atli Fannar Franklín posed the conjecture in arXiv:2410.07467v4. At TrureTuring commit b253d330cf4d798996da941c53ba792e34f46e40, FranklinInversion.avoiders_ncard proves the exact count k(k−1)/2+1 for the positive-length family, including k=0. FranklinInversion.result refutes the printed formula at k=1. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284
+Registration kind: `written-result`
 
-Previous manuscript commit: `6893a5d5690139b36369bb69d501ecc5452ae122`
+Atli Fannar Franklín stated the conjecture in the introduction. Lemma 1 and Theorem 7 of the same version imply the one-inversion counterexample. The cited Trureturing result gives a formal refutation.
+
+Previous manuscript commit: `9f32aded5792ce4be055c2e45b1a5ce48bea2c68`
+
+## 中文题名
+
+Franklín 关于按逆序数计数的不可分 321、1342-避排列猜想
 
 ## 中文题面
 
@@ -29,6 +35,14 @@ Previous manuscript commit: `6893a5d5690139b36369bb69d501ecc5452ae122`
 ## 中文假设
 
 长度为正的置换是由 $1,\ldots,n$ 各出现一次组成的列表，其中 $n$ 是列表长度。若存在一个位于第 $i$ 个位置之后的切口，满足 $1\le i<n$，且左侧每个值都小于右侧每个值，则该置换可作直和分解。不存在这样的切口时，称该置换直和不可分。逆序是满足 $i<j$ 且左值大于右值的一对位置。若置换没有与某个经典模式相对次序相同的子序列，就称它避免该模式。参数 $k$ 遍历所有自然数，包括 $0$。
+
+## Mathematical value
+
+At one inversion the admissible family consists of the decreasing permutation of length two, which refutes the printed count.
+
+## 中文价值说明
+
+恰有一个逆序时，符合条件的置换只有长度为二的递减置换，因此印刷版的计数不成立。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
