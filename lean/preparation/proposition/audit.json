@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 is excluded. At n = 1 the one possible list is [1].",
+      "clause": "positive-permutation",
+      "conclusion": "The counted objects are exactly positive-length one-line permutations when the other membership tests are imposed.",
+      "definitions": "List.range′ 1 n lists 1 through n. List.Perm enforces the same multiset, so these entries each occur once and p.length = n.",
+      "dependencies": "List.range′ and List.Perm provide the finite interval and multiset conditions. Lemma 1 bounds admitted lengths by k+1. https://arxiv.org/html/2410.07467v4#Thmtheorem1",
+      "hypotheses": "The witness satisfies 1 ≤ n and the List.Perm condition before applying the remaining membership tests.",
+      "nonvacuity": "For k = 0, n = 1 witnesses membership of [1].",
+      "quantifiers": "For fixed k and a candidate p, the family predicate quantifies existentially over n ∈ ℕ.",
+      "scope_and_credit": "Franklín’s I_k ranges over the indecomposable permutations at inversion count k. The pinned family uses the identical positive domain. https://arxiv.org/html/2410.07467v4#S1.p3 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no proper nonempty cut at length one. At length two the prefix of 21 is [2], so 21 is indecomposable.",
+      "clause": "direct-sum-indecomposability",
+      "conclusion": "The absence of such a cut is equivalent to direct-sum indecomposability.",
+      "definitions": "In a permutation of [n], all left values are below all right values exactly when the left value set is {1,…,i}. List.Perm discards the internal order of that prefix.",
+      "dependencies": "The equivalence uses the permutation condition in the family and the paper’s direct-sum definition. https://arxiv.org/html/2410.07467v4#S1.p1",
+      "hypotheses": "The ambient permutation condition gives n distinct consecutive entries. Proper nonempty prefixes give two nonempty direct-sum factors.",
+      "nonvacuity": "The list [k+1,1,…,k] passes this cut test for all natural k.",
+      "quantifiers": "For every natural i with 1 ≤ i < p.length, the prefix of length i must fail the initial-interval test.",
+      "scope_and_credit": "Franklín uses the direct sum in §1 following Lentin and Comtet. The pinned Indecomposable declaration has the same condition. https://arxiv.org/html/2410.07467v4#S1.p1 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum is 0 for [1] and 1 for [2,1].",
+      "clause": "inversion-count",
+      "conclusion": "The inversion count used in family membership is the cardinality of the manuscript’s strictly reversed pairs.",
+      "definitions": "The filter tests i < j and p[j] < p[i]. The sums of the filtered lengths give the number of inversions.",
+      "dependencies": "List.range, List.filter, getD and the finite sum implement the bounded count. In the family definition this count appears as an equality to k.",
+      "hypotheses": "Both indices come from the valid range. The default 0 in getD is unreachable for the values being counted.",
+      "nonvacuity": "For [k+1,1,…,k], exactly the k pairs whose left endpoint is the maximum qualify.",
+      "quantifiers": "The two List.range expressions traverse all zero-based indices of p, and each qualifying pair is counted once.",
+      "scope_and_credit": "Franklín defines the same index and value inequalities in §1. The pinned inv uses the same expression. https://arxiv.org/html/2410.07467v4#S1.p2 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list shorter than three cannot contain 321, and a list shorter than four cannot contain 1342.",
+      "clause": "classical-pattern",
+      "conclusion": "The occurrence predicate gives exactly the subsequence test whose absence is classical avoidance.",
+      "definitions": "An order-isomorphic subsequence determines x by sorting its values. Conversely, a strictly increasing rank assignment and the mapped sublist give the required relative order. Avoidance is the negation of occurrence in the family.",
+      "dependencies": "Sublist preserves order without requiring adjacency. In the pinned Nonnesting wrapper the empty ArrowWilf constraint list leaves precisely this same test. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/Nonnesting/NonnestingDefs.lean#L25-L29 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/ArrowWilfDefs.lean#L39-L44",
+      "hypotheses": "The two pattern lists are permutations of their full rank intervals. The rank convention and Sublist preserve classical, possibly nonconsecutive occurrences.",
+      "nonvacuity": "The positive-length lists [1] and [2,1] avoid both patterns. The list [3,2,1] realizes an occurrence of 321 by the identity rank assignment.",
+      "quantifiers": "Occurrence uses an existential x : ℕ → ℕ with adjacent strict inequalities on ranks 1 through the pattern maximum and membership of every ranked value in p.",
+      "scope_and_credit": "The paper limits its notation to classical patterns and uses order-isomorphism in §1. https://arxiv.org/html/2410.07467v4#S1.p4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the family is {[1]}. At k = 1 the length bound gives n ≤ 2 and the family is {[2,1]}.",
+      "clause": "joint-family",
+      "conclusion": "The set is I_k(321,1342), ranging over all qualifying lengths at the fixed inversion number.",
+      "definitions": "Franklin3211342.avoiders collects the positive-length permutations that are direct-sum indecomposable and whose inversion count equals k.",
+      "dependencies": "The upstream family uses the same length, permutation, cut, count and joint avoidance conditions. The paper’s Lemma 1 supplies the finite length bound. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43 https://arxiv.org/html/2410.07467v4#Thmtheorem1",
+      "hypotheses": "The two negated occurrences, for [3,2,1] and [1,3,4,2], are joined by conjunction. All requirements apply to the same list.",
+      "nonvacuity": "The list [k+1,1,…,k] satisfies every membership test.",
+      "quantifiers": "Each fixed k indexes a set of lists. For each candidate there is a length witness, which is its unique positive permutation length.",
+      "scope_and_credit": "Franklín’s §1 notation I_k(τ₁,…,τᵣ) requires simultaneous avoidance. Theorem 7 enumerates I_k(321) as a larger family. https://arxiv.org/html/2410.07467v4#S1.p4 https://arxiv.org/html/2410.07467v4#Thmtheorem7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 7 has a zero base value a_(0,1) = 1. The joint family at zero contains [1] and the displayed equality gives 1.",
+      "clause": "inversion-parameter",
+      "conclusion": "The target includes all natural inversion parameters, starting with zero.",
+      "definitions": "The inversion number is a natural count, and each k determines the family used in the equality.",
+      "dependencies": "The target and the pinned claim both bind natural k. The pinned counting theorem also uses an unrestricted natural k. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L19-L20",
+      "hypotheses": "There is no extra condition on k. The positive length requirement is a membership condition on individual permutations.",
+      "nonvacuity": "The binder includes k = 0 and k = 1. Both have explicit family members, and the star list supplies a member for every k.",
+      "quantifiers": "The outer binder is ∀ k : ℕ. The body is one cardinal equality for each k.",
+      "scope_and_credit": "The printed conjecture uses I_k without a positive-k condition. The manuscript states the zero convention explicitly in both languages. https://arxiv.org/html/2410.07467v4#S1.p10 https://arxiv.org/html/2410.07467v4#Thmtheorem7",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality holds at 0 with both sides 1. At 1 it asks for 2, whereas the family is the singleton {[2,1]}.",
+      "clause": "printed-equality",
+      "conclusion": "The target is precisely |I_k(321,1342)| = k(k+1)/2 + 1 universally, whose truth the question asks to decide.",
+      "definitions": "Set.ncard reads the actual cardinality because the family is finite. The product of consecutive integers is even, so natural division by 2 represents the printed triangular term exactly.",
+      "dependencies": "Theorem 7 yields a_(1,1) = a_(0,1) = 1 for I_1(321). Lemma 1 gives length at most 2, and a single inversion requires at least two entries. The resulting permutation 21 also avoids 1342. The pinned Lean result invokes the independent exact count theorem at k = 1. https://arxiv.org/html/2410.07467v4#Thmtheorem7 https://arxiv.org/html/2410.07467v4#Thmtheorem1 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L19-L20",
+      "hypotheses": "There are no extra hypotheses on k or on the cardinality. Lemma 1 yields finiteness for each k.",
+      "nonvacuity": "At k = 1, [2,1] meets all conditions and is the only such permutation, so the refutation concerns a nonempty finite family.",
+      "quantifiers": "The equality is asserted for every natural k in the conjecture.",
+      "scope_and_credit": "Franklín prints the conjectured plus formula in §1. The paper deduction gives one counterexample. Trureturing separately gives a formal refutation and the all-k k(k−1)/2 + 1 enumeration. https://arxiv.org/html/2410.07467v4#S1.p10 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L19-L20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum length is 1, no cut exists at that length, and k = 0 is included.",
+      "clause": "chinese-assumptions",
+      "conclusion": "The Chinese assumptions impose the same list domain, decomposition, inversion and avoidance conditions as the English assumptions and the Lean family.",
+      "definitions": "正长度置换、直和不可分、逆序、经典模式避免 have the same definitions as the English assumptions. The Lean prefixes, bounded inversion count and rank-assigned sublists implement those definitions.",
+      "dependencies": "The occurrence, inversion and cut definitions used in family membership each appear within the quoted Lean slice.",
+      "hypotheses": "Every value in 1,…,n occurs once. The cut condition uses strict left-right inequalities, and the inversion condition uses strict reversed inequalities.",
+      "nonvacuity": "[1] and [2,1] satisfy the assumptions and yield 0 and 1 inversions respectively.",
+      "quantifiers": "The Chinese text permits all natural k, with each list of positive length n and proper cuts bounded by 1 ≤ i < n. The Lean length quantifier is local to membership.",
+      "scope_and_credit": "The Chinese assumptions agree with the frozen English conventions and Franklín’s §1 definitions. https://arxiv.org/html/2410.07467v4#S1.p1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the actual and conjectured counts are 1. The separate Chinese value statement correctly identifies 21 as unique at k = 1, where the conjecture gives 2.",
+      "clause": "chinese-statement",
+      "conclusion": "The Chinese formula is the same k(k+1)/2 + 1 equality as the English statement and asks the same question.",
+      "definitions": "The Chinese I_k(321,1342) uses the same one-line permutation family, exact inversion count, and two classical avoidance tests.",
+      "dependencies": "Membership and the universal cardinal equality appear together in the quoted Lean text. The prior Lean result refutes that equality and the cited exact count covers its full domain. https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L19-L20",
+      "hypotheses": "The phrase 避免经典模式 321 和 1342 requires both exclusions. It accompanies positive length, indecomposability and exactly k inversions.",
+      "nonvacuity": "21 is the Chinese and English counterexample witness for the count at k = 1, with the same family defined in Lean.",
+      "quantifiers": "对每个 k∈ℕ in the Chinese statement matches the outer ∀ k : ℕ. Each admissible length is positive and can vary with p.",
+      "scope_and_credit": "The Chinese conjecture credits Franklín. Its separate value records the same one-inversion consequence of the paper and the fixed formal refutation. https://arxiv.org/html/2410.07467v4#S1.p10 https://arxiv.org/html/2410.07467v4#Thmtheorem1 https://arxiv.org/html/2410.07467v4#Thmtheorem7 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f623d8cda20644a742c381823f841166774f702bae33dd041a6a3a6b931d6c2b",
+  "repository": "lean4human/L4H-20261210-004801-9A22-FranklinIndecomposable3211342Count",
+  "reviewer_operation": "site-review-6DZdVGUaTwUMPuoNzTsitVuawDkAOaWtzMgCguKhuEc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conjecture appears in §1 at the end of printed p. 2 and the start of p. 3. The §1 definitions supply the component condition, inversion count and meaning of avoiding a list of patterns. Together with the zero case in Theorem 7 and the one-component length bound they support positive length and the domain k ∈ ℕ. The paired clauses cover all membership conditions and the full universally quantified equality, with the same meaning in the Chinese text. The observed value at one inversion is part of the recorded resolution. The paper deduction uses the recurrence for the larger family plus the length bound and explicit witness 21. The fixed Lean result refutes the matching claim at 1 and the separate exact theorem quantifies over all k. The comparison unfolds the upstream occurrence predicate through its empty list of extra constraints. https://arxiv.org/html/2410.07467v4#S1.p10 https://arxiv.org/html/2410.07467v4#Thmtheorem1 https://arxiv.org/html/2410.07467v4#Thmtheorem7 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversionDefs.lean#L25-L43 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/ArrowWilfDefs.lean#L39-L44 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L272-L284 https://github.com/the-omega-institute/trureturing/blob/b253d330cf4d798996da941c53ba792e34f46e40/D5/S3/Combinatorics/IndecomposableInversion/FranklinInversion.lean#L19-L20",
+  "source_digest": "03cec063d508e6c7884581b1fb198e35a18fc4b63629a798f2a82a022f5783f3",
+  "target_id": "proposition"
+}
